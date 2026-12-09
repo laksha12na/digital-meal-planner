@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Recipes | RecipeNest</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-links">
+
+    <a href="index.html">Home</a>
+    <a href="recipes.html">Recipes</a>
+    <a href="meal-planner.html">Meal Planner</a>
+    <a href="add-recipe.html">Add Recipe</a>
+
+    <span id="userName"></span>
+
+    <button id="logoutBtn" class="logout-btn">
+        Logout
+    </button>
+
+</div>
+    </nav>
+
+
+    <!-- Recipes Section -->
+    <section class="recipes-section">
+
+        <h1>Explore Recipes 🍴</h1>
+
+        <p class="subtitle">
+            Discover delicious recipes from your collection.
+        </p>
+        <div class="search-container">
+
+    <input
+        type="text"
+        id="searchInput"
+        placeholder="🔍 Search recipes..."
+    >
+
+</div>
+
+        <div id="recipeContainer" class="recipe-container">
+            <p>Loading recipes...</p>
+        </div>
+
+    </section>
+
+
+    <footer>
+        <p>© 2026 RecipeNest | Digital Recipe Sharing & Meal Planner</p>
+    </footer>
+
+
+    <script src="recipes.js"></script>
+    <script src="auth.js"></script>
+    
+
+</body>
+</html>

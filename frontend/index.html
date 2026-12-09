@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RecipeNest | Digital Recipe Sharing & Meal Planner</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <div class="nav-links">
+
+    <a href="index.html">Home</a>
+
+    <a href="recipes.html">Recipes</a>
+
+    <a href="meal-planner.html">Meal Planner</a>
+
+    <a href="add-recipe.html">Add Recipe</a>
+
+    <span id="userName"></span>
+
+   <div class="auth-buttons" id="guestButtons">
+    <a href="login.html" class="login-btn">Login</a>
+    <a href="register.html" class="register-btn">Register</a>
+</div>
+
+<div class="user-section" id="userSection" style="display: none;">
+    <span id="userName"></span>
+    <button id="logoutBtn" class="logout-btn">Logout</button>
+</div>
+
+</div>
+    </nav>
+
+
+    <!-- Hero Section -->
+   <section class="hero">
+
+    <div class="hero-content">
+
+        <p class="hero-small">
+            Good Food ❤️ Happy Life
+        </p>
+
+        <h1>
+            Recipe<span>Nest</span>
+        </h1>
+
+        <h2>
+            Discover. Create. Plan. Enjoy.
+        </h2>
+
+        <p class="hero-description">
+            Explore delicious recipes, share your own creations,
+            plan your meals and make everyday cooking simpler
+            and more enjoyable.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="register.html" class="hero-primary">
+                Get Started →
+            </a>
+
+            <a href="login.html" class="hero-secondary">
+                Login
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="hero-image-container">
+
+        <img
+            src="images/recipe-hero.png"
+            alt="RecipeNest cooking illustration"
+            class="hero-image"
+        >
+
+    </div>
+
+</section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 RecipeNest | Digital Recipe Sharing & Meal Planner</p>
+    </footer>
+    
+   <script>
+    const user = JSON.parse(
+        localStorage.getItem("recipeNestUser")
+    );
+
+    const token =
+        localStorage.getItem("recipeNestToken");
+
+    const guestButtons =
+        document.getElementById("guestButtons");
+
+    const userSection =
+        document.getElementById("userSection");
+
+    const userName =
+        document.getElementById("userName");
+
+    const logoutBtn =
+        document.getElementById("logoutBtn");
+
+
+    if (user && token) {
+
+        // User is logged in
+        guestButtons.style.display = "none";
+
+        userSection.style.display = "flex";
+
+        userName.textContent =
+            `Hi, ${user.name} 👋`;
+
+
+    } else {
+
+        // User is NOT logged in
+        guestButtons.style.display = "flex";
+
+        userSection.style.display = "none";
+
+    }
+
+
+    logoutBtn.addEventListener("click", () => {
+
+        localStorage.removeItem(
+            "recipeNestUser"
+        );
+
+        localStorage.removeItem(
+            "recipeNestToken"
+        );
+
+        window.location.reload();
+
+    });
+</script>
+</body>
+</html>

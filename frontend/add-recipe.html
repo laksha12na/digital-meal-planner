@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add Recipe | RecipeNest</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">RecipeNest</div>
+       <div class="nav-links">
+
+    <a href="index.html">Home</a>
+    <a href="recipes.html">Recipes</a>
+    <a href="meal-planner.html">Meal Planner</a>
+    <a href="add-recipe.html">Add Recipe</a>
+
+    <span id="userName"></span>
+
+    <button id="logoutBtn" class="logout-btn">
+        Logout
+    </button>
+
+</div>
+       
+    </nav>
+
+
+    <!-- Add Recipe Form -->
+    <section class="add-recipe-section">
+
+        <h1>Add a New Recipe 🍳</h1>
+
+        <p class="subtitle">
+            Share your favorite recipe with RecipeNest.
+        </p>
+
+        <form id="recipeForm">
+
+            <label>Recipe Title</label>
+            <input
+                type="text"
+                id="title"
+                placeholder="e.g. Vegetable Fried Rice"
+                required
+            >
+
+
+            <label>Description</label>
+            <textarea
+                id="description"
+                placeholder="Describe your recipe..."
+                required
+            ></textarea>
+
+
+            <label>Ingredients</label>
+            <textarea
+                id="ingredients"
+                placeholder="Enter ingredients separated by commas"
+                required
+            ></textarea>
+
+
+            <label>Instructions</label>
+            <textarea
+                id="instructions"
+                placeholder="Enter cooking instructions..."
+                required
+            ></textarea>
+
+
+            <div class="form-row">
+
+                <div>
+                    <label>Cooking Time (minutes)</label>
+                    <input
+                        type="number"
+                        id="cookingTime"
+                        placeholder="20"
+                        required
+                    >
+                </div>
+
+                <div>
+                    <label>Servings</label>
+                    <input
+                        type="number"
+                        id="servings"
+                        placeholder="2"
+                        required
+                    >
+                </div>
+
+            </div>
+
+
+            <label>Category</label>
+            <select id="category" required>
+
+                <option value="">Select Category</option>
+
+                <option value="Breakfast">Breakfast</option>
+                <option value="Lunch">Lunch</option>
+                <option value="Dinner">Dinner</option>
+                <option value="Dessert">Dessert</option>
+                <option value="Snacks">Snacks</option>
+                <option value="Drinks">Drinks</option>
+                <option value="Main Course">Main Course</option>
+
+            </select>
+
+
+            <label>Recipe Image URL</label>
+
+            <input
+                type="url"
+                id="image"
+                placeholder="https://example.com/recipe-image.jpg"
+                required
+            >
+             <img
+                id="imagePreview"
+                class="image-preview"
+                 src=""
+                 alt="Recipe image preview"
+            >
+            <small>
+                Add a direct URL of the recipe image.
+            </small>
+
+
+            <button type="submit">
+                Add Recipe
+            </button>
+
+        </form>
+
+        <p id="message"></p>
+
+    </section>
+
+
+    <footer>
+        <p>© 2026 RecipeNest | Digital Recipe Sharing & Meal Planner</p>
+    </footer>
+
+
+    <script src="add-recipe.js"></script>
+    <script src="auth.js"></script>
+   
+</body>
+</html>

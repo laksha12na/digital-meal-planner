@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Meal Planner | RecipeNest</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">RecipeNest</div>
+
+       <div class="nav-links">
+
+    <a href="index.html">Home</a>
+    <a href="recipes.html">Recipes</a>
+    <a href="meal-planner.html">Meal Planner</a>
+    <a href="add-recipe.html">Add Recipe</a>
+
+    <span id="userName"></span>
+
+    <button id="logoutBtn" class="logout-btn">
+        Logout
+    </button>
+
+</div>
+    </nav>
+
+    <section class="meal-planner-section">
+
+        <h1>Meal Planner 📅</h1>
+
+        <p class="subtitle">
+            Plan your meals and organize your recipes.
+        </p>
+
+        <div class="meal-form-container">
+
+    <h2>Plan a Meal</h2>
+
+    <form id="mealForm">
+
+        <label>Date</label>
+        <input type="date" id="date" required>
+
+        <label>Meal Type</label>
+        <select id="mealType" required>
+            <option value="">Select Meal</option>
+            <option value="Breakfast">Breakfast</option>
+            <option value="Lunch">Lunch</option>
+            <option value="Dinner">Dinner</option>
+            <option value="Snacks">Snacks</option>
+        </select>
+
+        <label>Recipe</label>
+        <select id="recipe" required>
+            <option value="">Loading recipes...</option>
+        </select>
+
+        <label>Notes</label>
+        <textarea
+            id="notes"
+            placeholder="Add some notes..."
+        ></textarea>
+
+        <button type="submit">
+            Add to Meal Plan
+        </button>
+
+    </form>
+
+    <p id="mealMessage"></p>
+
+</div>
+
+
+<div id="mealContainer">
+    <p>Loading meal plans...</p>
+</div>
+
+    </section>
+
+    <footer>
+        <p>© 2026 RecipeNest | Digital Recipe Sharing & Meal Planner</p>
+    </footer>
+
+    <script src="meal-planner.js"></script>
+    <script src="auth.js"></script>
+
+</body>
+
+</html>

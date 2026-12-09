@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Recipe | RecipeNest</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">RecipeNest</div>
+
+       <div class="nav-links">
+
+    <a href="index.html">Home</a>
+    <a href="recipes.html">Recipes</a>
+    <a href="meal-planner.html">Meal Planner</a>
+    <a href="add-recipe.html">Add Recipe</a>
+
+    <span id="userName"></span>
+
+    <button id="logoutBtn" class="logout-btn">
+        Logout
+    </button>
+
+</div>
+    </nav>
+
+    <section class="add-recipe-section">
+
+        <h1>Edit Recipe ✏️</h1>
+
+        <p class="subtitle">
+            Update your recipe details.
+        </p>
+
+        <form id="editRecipeForm">
+
+            <label>Recipe Title</label>
+            <input type="text" id="title" required>
+
+            <label>Description</label>
+            <textarea id="description" required></textarea>
+
+            <label>Ingredients</label>
+            <textarea id="ingredients" required></textarea>
+
+            <label>Instructions</label>
+            <textarea id="instructions" required></textarea>
+
+            <div class="form-row">
+
+                <div>
+                    <label>Cooking Time (minutes)</label>
+                    <input type="number" id="cookingTime" required>
+                </div>
+
+                <div>
+                    <label>Servings</label>
+                    <input type="number" id="servings" required>
+                </div>
+
+            </div>
+
+            <label>Category</label>
+
+            <select id="category" required>
+                <option value="">Select Category</option>
+                <option value="Breakfast">Breakfast</option>
+                <option value="Lunch">Lunch</option>
+                <option value="Dinner">Dinner</option>
+                <option value="Dessert">Dessert</option>
+                <option value="Snacks">Snacks</option>
+                <option value="Drinks">Drinks</option>
+                <option value="Main Course">Main Course</option>
+            </select>
+
+            <label>Recipe Image URL</label>
+
+            <input type="url" id="image">
+
+            <img id="imagePreview" class="image-preview" src="" alt="Recipe image preview">
+
+            <button type="submit">
+                Update Recipe
+            </button>
+
+        </form>
+
+        <p id="editMessage"></p>
+
+    </section>
+
+    <footer>
+        <p>© 2026 RecipeNest | Digital Recipe Sharing & Meal Planner</p>
+    </footer>
+
+    <script src="edit-recipe.js"></script>
+
+    <script src="auth.js"></script>
+<script>
+    const user = JSON.parse(localStorage.getItem("recipeNestUser"));
+
+    const userName = document.getElementById("userName");
+    const logoutBtn = document.getElementById("logoutBtn");
+
+    if (user) {
+        userName.textContent = `Hi, ${user.name} 👋`;
+    }
+
+    logoutBtn.addEventListener("click", () => {
+
+        localStorage.removeItem("recipeNestUser");
+
+        window.location.href = "login.html";
+
+    });
+</script>
+</body>
+
+</html>
